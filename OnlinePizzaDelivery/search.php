@@ -26,7 +26,7 @@
         <div class="row">
         <?php 
             $noResult = true;
-            $query = $_GET["search"];
+            $query = mysqli_real_escape_string($conn, $_GET["search"]);
             $sql = "SELECT * FROM `categories` WHERE MATCH(categorieName, categorieDesc) against('$query')";
  
             $result = mysqli_query($conn, $sql);
@@ -56,7 +56,7 @@
         <h3><span id="iteam" class="py-2"></span></h3>
         <div class="row">
         <?php 
-            $query = $_GET["search"];
+            $query = mysqli_real_escape_string($conn, $_GET["search"]);
             $sql = "SELECT * FROM `pizza` WHERE MATCH(pizzaName, pizzaDesc) against('$query')"; 
             $result = mysqli_query($conn, $sql);
             while($row = mysqli_fetch_assoc($result)){
